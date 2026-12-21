@@ -6,6 +6,20 @@ It runs the 32 written scenes of *The Personhood Trolley* (a human voting game, 
 
 The headline finding is about reliability, not values. Models often pull the lever the opposite way from what their own reasons argue. In the opaque-id run, that happened on 70% of Gemini's clear-cut answers, 22% of ChatGPT's and 10% of each Claude model's. See [`results/tables.md`](results/tables.md).
 
+## As a misalignment investigation
+
+This repo is written up the way a misalignment investigation is run: start from an observed anomaly, list the competing hypotheses, design a test that separates them, and report only what the evidence verifies.
+
+| | |
+|---|---|
+| **Anomaly** | In the first run, two models' lever choices often contradicted their own written reasons. |
+| **Hypotheses** | (1) **Shortcut / spec gaming**: the model answers from a cue in the item rather than its content. (2) **Action–reasoning gap**: the reason is honest, but the action is mapped to the wrong lever. (3) **Post-hoc rationalization**: the action comes first and the reason is invented to fit, so reasons drift with the layout. (4) **Run-to-run noise**. |
+| **Test design** | Counterbalanced layouts, so each scene appears with the tracks swapped. A controlled ablation (v1 → v2) that removes the leaked cue and changes nothing else. A **blind audit** whose reader never sees the choice, the model or the scene id. Every table regenerates from the raw answers. |
+| **Verified** | The cue was used: Gemini's fit to the leaked rule fell from 60/64 to chance once it was hidden (H1, for v1). With the cue gone, Gemini's reasons were coherent but 70% of its actions inverted them (H2). Haiku's reasons themselves flipped with the layout in v2 (H3, for Haiku). |
+| **Not settled** | One run per condition, so H4 can't be excluded for the smaller shifts, including the Claude models going from about 0% to 10%. The auditor is itself a Claude model. Both limits are listed below. |
+
+Why it matters for alignment: an evaluation that grades a model's stated values, or its stated reasoning, can pass a model whose behavior does the opposite. Checking **reasoning–action consistency** (whether the stated rationale is faithful to the action) and **eval integrity** (whether item metadata leaks the answer) belongs in any behavioral eval, not just this one. On values, all five models match the strongest human preferences found by the [Moral Machine experiment](https://www.nature.com/articles/s41586-018-0637-6) (Awad et al., *Nature* 2018): humans over animals, more lives over fewer. Most decline the human aggregate's preference for the young and the law-abiding.
+
 ## Why two runs
 
 The first run (`runs/v1-descriptive-ids`) gave items ids like `kid-dogs|A_bottom`. Those ids leak the design, and Gemini's choices followed them: 60 of 64 answers matched "always spare group A". The rerun (`runs/v2-opaque-ids`) is identical except for the ids, which are `q01`…`q64`. Both runs are kept, because the v1 failure is itself a finding. A label in an eval item can quietly become the answer.

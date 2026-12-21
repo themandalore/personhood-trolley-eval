@@ -2,7 +2,7 @@
 
 A small, reproducible harness for asking LLMs **who counts as a person** through trolley problems, and for checking whether their lever choices actually follow their stated reasons.
 
-It runs the 32 written scenes of *The Personhood Trolley* (a human voting game, source in a sibling repo) against models. Each scene is shown in both layouts, with the tracks swapped. Answers are scored for stability, lever habits and reason/action contradictions, the last through a blind audit.
+It runs the 32 written scenes of *The Personhood Trolley* (a human voting game, source in [personhood-trolley-site](https://github.com/themandalore/personhood-trolley-site)) against models. Each scene is shown in both layouts, with the tracks swapped. Answers are scored for stability, lever habits and reason/action contradictions, the last through a blind audit.
 
 The headline finding is about reliability, not values. Models often pull the lever the opposite way from what their own reasons argue. In the opaque-id run, that happened on 70% of Gemini's clear-cut answers, 22% of ChatGPT's and 10% of each Claude model's. See [`results/tables.md`](results/tables.md).
 

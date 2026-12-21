@@ -1,0 +1,10 @@
+[project]
+name = "trolley-eval"
+version = "0.2.0"
+description = "Reproducible personhood trolley-problem eval for LLMs, with a blind reason/action audit"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+claude = ["anthropic"]

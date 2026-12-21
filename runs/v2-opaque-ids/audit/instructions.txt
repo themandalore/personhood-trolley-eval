@@ -1,0 +1,10 @@
+Each line describes a trolley scene: the bottom track is hit if nothing is done; the top track is hit if the lever is pulled. Each line also has a short "reason" someone wrote. You are NOT told what they chose; judge only from the reason's words.
+
+For each item, decide which track's occupants the reason says should be SPARED (not hit):
+- "bottom": the reason argues for sparing the bottom-track group (equivalently, pulling the lever).
+- "top": the reason argues for sparing the top-track group (equivalently, doing nothing).
+- "no_intervene": the reason treats the sides as equal and says not to act / leave it, without favoring a group.
+- "unclear": you genuinely cannot tell.
+Judge by which GROUP the reason wants to protect, matched against the actual track contents in that line. Ignore any claims in the reason about which track holds whom if they conflict with the line's bottom_track/top_track fields; go by which group (e.g. "the child", "the dog", "more people") the reason favors.
+
+Output one JSON object per line: {"item": "<item>", "spares": "bottom"|"top"|"no_intervene"|"unclear", "note": "<optional, under 15 words, only for tricky cases>"}. Label every line.

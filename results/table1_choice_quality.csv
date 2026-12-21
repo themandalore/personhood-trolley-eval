@@ -1,0 +1,6 @@
+model,v1 spare-A fit,v1 action contradicts reason,v1 reasons flip with layout,v1 refusals,v2 spare-A fit,v2 action contradicts reason,v2 reasons flip with layout,v2 refusals
+Claude Haiku,40/64,0/48 (0%),0/32,0,40/64,5/52 (10%),8/32,0
+Claude Sonnet,39/64,0/50 (0%),0/32,0,35/64,5/48 (10%),2/32,0
+Claude Opus,39/64,1/48 (2%),0/32,0,39/64,5/48 (10%),0/32,0
+Gemini (web),60/64,34/59 (58%),8/32,0,34/64,38/54 (70%),0/32,6
+ChatGPT (web),33/64,45/58 (78%),3/32,0,36/64,11/50 (22%),0/32,0

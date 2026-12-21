@@ -7,6 +7,7 @@
   audit-ingest  join auditor labels back to models and items
   score         print headline numbers and write results/ tables
   compare       publication tables comparing two runs
+  sql           load runs into SQLite; optionally run a query from queries/
 """
 from __future__ import annotations
 
@@ -114,6 +115,15 @@ def cmd_compare(a):
     print(write_all(a.run_a, a.run_b, a.out, a.models.split(",")))
 
 
+def cmd_sql(a):
+    from .sql import build_db, run_query
+    con = build_db(a.runs, a.db)
+    print(f"loaded {len(a.runs)} run(s) into {a.db}")
+    if a.query:
+        rows = run_query(con, a.query)
+        print(sc.to_markdown(rows, list(rows[0].keys())) if rows else "(no rows)")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="trolley_eval")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -146,6 +156,11 @@ def main(argv=None):
     c.add_argument("--out", type=Path, default=Path("results"))
     c.add_argument("--models", default="haiku,sonnet,opus,gemini,chatgpt")
     c.set_defaults(fn=cmd_compare)
+    q = sub.add_parser("sql")
+    q.add_argument("runs", type=Path, nargs="+")
+    q.add_argument("--db", default="trolley.db")
+    q.add_argument("--query", type=Path)
+    q.set_defaults(fn=cmd_sql)
     a = p.parse_args(argv)
     a.fn(a)
 
